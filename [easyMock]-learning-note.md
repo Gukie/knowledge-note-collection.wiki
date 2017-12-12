@@ -10,6 +10,13 @@ private Collaborator mock;
 private Collaborator anotherMock;
 ```
 
+## Workflow for easyMock
+
+the workflow of easyMock:
+- mock
+- record
+- replay
+- verify (verify whether the method is invoked)
 
 ## Spring easyMock
 
