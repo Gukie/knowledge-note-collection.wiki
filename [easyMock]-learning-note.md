@@ -49,3 +49,29 @@ EasyMock.expect(xxx.xxxMethod()).andReturn(xxxx);
 EasyMock.replay(xxx);
 EasyMock.verify(xxx);
 ```
+
+## Notice
+
+```
+List<GroupSpaceDTO> mockGroupSpaceDTOList = mockGroupSpaceDTOList();
+EasyMock.expect(spaceDeviceService.getGroupSpaceInfo(EasyMock.anyObject(List.class))).andReturn(mockGroupSpaceDTOList)
+
+```
+Above code tells following code should be invoked only one time
+```
+spaceDeviceService.getGroupSpaceInfo(queryParms);
+```
+Otherwise following exception will occur:
+```
+java.lang.AssertionError: 
+  Unexpected method call IBFaceApiServiceImpl.getGroupSpaceInfo([com.alibaba.campus.api.iengine.query.aliyun.IBFaceSpaceDeviceQuery@6944e53e]):
+    IBFaceApiServiceImpl.getGroupSpaceInfo(<any>): expected: 1, actual: 2
+	at org.easymock.internal.MockInvocationHandler.invoke(MockInvocationHandler.java:44)
+	at org.easymock.internal.ObjectMethodsFilter.invoke(ObjectMethodsFilter.java:94)
+	at org.easymock.internal.ClassProxyFactory$MockMethodInterceptor.intercept(ClassProxyFactory.java:97)
+```
+
+If want to invoke more than 1 time, should add anyTimes():
+```
+EasyMock.expect(spaceDeviceService.getGroupSpaceInfo(EasyMock.anyObject(List.class))).andReturn(mockGroupSpaceDTOList).anyTimes();
+```
