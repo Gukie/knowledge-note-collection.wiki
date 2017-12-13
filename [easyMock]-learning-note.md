@@ -32,9 +32,10 @@ the workflow of easyMock:
 ```
 @RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration(locations = {	
+        "classpath:dao.xml",
+        "classpath:mock-dao.xml",
 	"classpath:service.xml",
-	"classpath:group-service-beans.xml",
-	"classpath:mock-beans.xml"
+	"classpath:mock-service.xml"
 })
 ```
 3. use the bean as normal Spring bean
