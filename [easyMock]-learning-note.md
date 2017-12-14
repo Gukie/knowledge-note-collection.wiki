@@ -15,8 +15,8 @@ private Collaborator anotherMock;
 the workflow of easyMock:
 - mock
 - record
-- replay
-- verify (verify whether the method is invoked)
+- replay (record the state of the object and the to-be-invoked methods)
+- verify (verify whether the method is invoked, and verify the invoke times)
 
 ## Spring easyMock
 
