@@ -9,10 +9,24 @@ WATCH
 ...
 MULTI
 ...
-EXEC
+EXEC/DISCARD
 ```
+***
+## Some tips
 
-## Watch
+- 各个事务之间，是相互隔离的. 执行的时候，是串行执行
+- MULTI命令，表示事务的开始
+- MULTI之后，EXEC/DISCARD之前的命令，都会被放到一个队列里去
+- EXEC的时候，会从队列中取出命令，然后一个一个执行，命令的获取顺序是:**FIFO**
+
+- 错误的处理
+> - MULTI 之后，EXEC 之前的命令，如果出现语法错误，该transaction将会被 终止掉(abort)
+> - 如果 命令放进了队列，但是在EXEC执行的时候，错误了，那么其他命令不受影响，会继续执行，只是当前命令失败了
+
+- **Redis没有 Rollback 功能.所以开发人员需要自己handle错误**
+
+
+## 1.Watch
 
 WATCH的作用是： 
 - 让 **EXEC** 命令在条件满足的时候才执行，否则不执行，
