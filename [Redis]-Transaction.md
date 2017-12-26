@@ -61,3 +61,8 @@ refer: https://github.com/antirez/redis-doc/issues/734
 Everything before MULTI is executed right away.
 WATCH is explicitely used to mark keys used in a transaction. If you edit the key outside of the transaction it is clearly modified, no matter who modified it.
 That's why I think the current behaviour is just fine and the documentation can be a bit more clear on this.
+
+
+## 整体的流程
+
+![](https://www.processon.com/view/link/5a41ec6de4b0f622f2b509eb)
