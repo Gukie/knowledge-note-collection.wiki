@@ -1,0 +1,37 @@
+## refer
+- https://redis.io/topics/transactions
+- https://github.com/antirez/redis-doc/issues/734
+
+事物的流程
+
+```
+WATCH 
+...
+MULTI
+...
+EXEC
+```
+
+## Watch
+
+如果监听的key在 
+```
+Watch
+...
+MULTI
+```
+之间有变更，transaction就会失败。
+
+如果key是在
+```
+MULTI
+...
+EXEC
+```
+这期间有变化，那么是会成功的
+
+refer: https://github.com/antirez/redis-doc/issues/734
+>MULTI/EXEC introduce a transaction. Commands are only executed on EXEC.
+Everything before MULTI is executed right away.
+WATCH is explicitely used to mark keys used in a transaction. If you edit the key outside of the transaction it is clearly modified, no matter who modified it.
+That's why I think the current behaviour is just fine and the documentation can be a bit more clear on this.
