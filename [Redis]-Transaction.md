@@ -2,7 +2,7 @@
 - https://redis.io/topics/transactions
 - https://github.com/antirez/redis-doc/issues/734
 
-事物的流程
+## 1. 事物的流程
 
 ```
 WATCH 
@@ -12,7 +12,7 @@ MULTI
 EXEC/DISCARD
 ```
 ***
-## Some tips
+## 3. Some tips
 
 - 各个事务之间，是相互隔离的. 执行的时候，是串行执行
 - MULTI命令，表示事务的开始
@@ -25,8 +25,8 @@ EXEC/DISCARD
 
 - **Redis没有 Rollback 功能.所以开发人员需要自己handle错误**
 
-
-## 1.Watch
+***
+## 3.Watch
 
 WATCH的作用是： 
 - 让 **EXEC** 命令在条件满足的时候才执行，否则不执行，
@@ -62,7 +62,7 @@ Everything before MULTI is executed right away.
 WATCH is explicitely used to mark keys used in a transaction. If you edit the key outside of the transaction it is clearly modified, no matter who modified it.
 That's why I think the current behaviour is just fine and the documentation can be a bit more clear on this.
 
-
-## 整体的流程
+***
+## 4. 整体的流程
 
 ![](http://on-img.com/chart_image/5a41ec6de4b0909c1aa6e489.png)
