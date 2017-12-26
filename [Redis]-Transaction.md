@@ -14,6 +14,11 @@ EXEC
 
 ## Watch
 
+WATCH的作用是： 
+- 让 **EXEC** 命令在条件满足的时候才执行，否则不执行，
+- 即：只有在MULTI前，被WATCH的key没有被修改过，**EXEC**才会被执行(即事务才会被执行，否则不执行)
+
+Basic tips
 - WATCH同一时刻，可以监听多个 key
 - WATCH的作用范围是： **从WATCH开始，到EXEC位置**
 - WATCH何时失效： 
