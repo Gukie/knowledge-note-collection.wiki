@@ -14,6 +14,13 @@ EXEC
 
 ## Watch
 
+- WATCH同一时刻，可以监听多个 key
+- WATCH的作用范围是： **从WATCH开始，到EXEC位置**
+- WATCH何时失效： 
+>1. EXEC命令执行了
+>2. Redis connection 丢失了/断开了
+>3. 使用了UNWATCH命令
+
 如果监听的key在 
 ```
 Watch
