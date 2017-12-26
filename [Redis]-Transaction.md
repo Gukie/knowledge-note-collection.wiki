@@ -20,7 +20,7 @@ Watch
 ...
 MULTI
 ```
-之间有变更，transaction就会失败。
+之间有变更，transaction就会失败，EXEC会返回 **nil**表示失败。
 
 如果key是在
 ```
