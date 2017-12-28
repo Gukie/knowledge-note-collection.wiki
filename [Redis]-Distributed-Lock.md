@@ -21,6 +21,22 @@ Redis中实现分布式锁的算法，叫做：**Redlock**
   return: 1: succeed. 0: failed  
 
 ```
+- 获取每一个 Node的锁的时候，都会生成一个随机数value. 以便在删除的时候，只删除自己Node上的锁，而不会删除别的Node上的锁
+
+设置Key的时候
+```
+ SET resource_name my_random_value NX PX 30000
+```
+
+删除锁之前获取锁：
+```
+if redis.call("get",KEYS[1]) == ARGV[1] then
+    return redis.call("del",KEYS[1])
+else
+    return 0
+end
+```
+
 - 当有多个client竞争锁时，需要使用 **GETSET** 命令获取 **old value** 跟当前key的值进行比较，才能确定是否获取到了锁
 ```
  public synchronized boolean lock() throws InterruptedException {
@@ -64,18 +80,4 @@ Redis中实现分布式锁的算法，叫做：**Redlock**
         return false;
     }
 ```
-- 获取每一个 Node的锁的时候，都会生成一个随机数value. 以便在删除的时候，只删除自己Node上的锁，而不会删除别的Node上的锁
 
-设置Key的时候
-```
- SET resource_name my_random_value NX PX 30000
-```
-
-删除锁之前获取锁：
-```
-if redis.call("get",KEYS[1]) == ARGV[1] then
-    return redis.call("del",KEYS[1])
-else
-    return 0
-end
-```
