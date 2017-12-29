@@ -15,4 +15,6 @@ absoluteExpireTime = currentTime+expiretime
 >>- 频率是：一秒钟20次
 >>- 何时回触发： 当keyspace中的key，有超过25%都标记为expired的时候
 
+## 应用
+可以用expire去采集用户对网站的那些信息感兴趣，进行建模，然后再做一些精准推送
 
