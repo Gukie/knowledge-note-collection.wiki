@@ -2,6 +2,8 @@
 - https://stackoverflow.com/questions/5256599/what-are-file-descriptors-explained-in-simple-terms
 - https://en.wikipedia.org/wiki/File_descriptor
 
+一般的，每个系统都有一个 File descriptor的限制，该限制其实可以理解为是最大可访问资源的数量。所以，不能无限制的访问一个系统的资源，即不能无限制的创建 socket
+
 ## File Descriptor 是什么
 
 - File descriptor存在于Kernel中
