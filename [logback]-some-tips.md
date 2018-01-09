@@ -123,4 +123,5 @@ public final Logger getLogger(final String name) {
 ## logback配置文件的结构
 
 configuration，appender，logger，root
+
 ![](https://logback.qos.ch/manual/images/chapters/configuration/basicSyntax.png)
