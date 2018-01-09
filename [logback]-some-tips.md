@@ -1,5 +1,6 @@
 ## refer
 - https://logback.qos.ch/manual/architecture.html
+- https://logback.qos.ch/manual/configuration.html
 
 ## Performance tips
 
@@ -86,4 +87,27 @@ public final Logger getLogger(final String name) {
       }
     }
   }
+```
+
+## status data
+当以下条件满足的时候：
+- logback的配置文件找到了
+- logback的配置文件也是符合 XML规范的
+
+之后再解析的时候，如果想看到解析的日志，可以在配置文件中配置 debug="true" ，这样会将 status data(解析文件的信息)打印到 控制台上
+```
+<configuration ***debug="true"***> 
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender"> 
+    <!-- encoders are  by default assigned the type
+         ch.qos.logback.classic.encoder.PatternLayoutEncoder -->
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="debug">
+    <appender-ref ref="STDOUT" />
+  </root>
+</configuration>
 ```
