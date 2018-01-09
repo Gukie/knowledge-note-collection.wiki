@@ -111,3 +111,16 @@ public final Logger getLogger(final String name) {
   </root>
 </configuration>
 ```
+
+## logback启动的时候，寻找配置文件的过程
+- 首先在 classpath中寻找 logback-test.xml
+- 如果找不到，在 classpath中查找 logback.groovy
+- 如果没找到，在 classpath中查找 logback.xml
+- If no such file is found, service-provider loading facility (introduced in JDK 1.6) is used to resolve the implementation of com.qos.logback.classic.spi.Configurator interface by looking up the file META-INF\services\ch.qos.logback.classic.spi.Configurator in the class path. Its contents should specify the fully qualified class name of the desired Configurator implementation.
+
+- If none of the above succeeds, logback configures itself automatically using the BasicConfigurator which will cause logging output to be directed to the console.
+
+## logback配置文件的结构
+
+configuration，appender，logger，root
+![](https://logback.qos.ch/manual/images/chapters/configuration/basicSyntax.png)
