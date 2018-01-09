@@ -30,3 +30,60 @@ x.debug("Entry number: " + i + "is " + entry[i]);
 ```
 x.debug("Entry number: {} is {}", i, entry[i]);
 ```
+
+## Logger 之间是会有一个继承关系的
+- 所有的logger，都会继承自 root
+- logger "x.y.z", 继承自 logger "x.y", 后者又继承自 logger"x"， 而 logger "x"继承自 root
+
+详见 LoggerContext::getLogger
+```
+public final Logger getLogger(final String name) {
+
+    if (name == null) {
+      throw new IllegalArgumentException("name argument cannot be null");
+    }
+
+    // if we are asking for the root logger, then let us return it without
+    // wasting time
+    if (Logger.ROOT_LOGGER_NAME.equalsIgnoreCase(name)) {
+      return root;
+    }
+
+    int i = 0;
+    Logger logger = root;
+
+    // check if the desired logger exists, if it does, return it
+    // without further ado.
+    Logger childLogger = (Logger) loggerCache.get(name);
+    // if we have the child, then let us return it without wasting time
+    if (childLogger != null) {
+      return childLogger;
+    }
+
+    // if the desired logger does not exist, them create all the loggers
+    // in between as well (if they don't already exist)
+    String childName;
+    while (true) {
+      int h = Logger.getSeparatorIndexOf(name, i);
+      if (h == -1) {
+        childName = name;
+      } else {
+        childName = name.substring(0, h);
+      }
+      // move i left of the last point
+      i = h + 1;
+      synchronized (logger) {
+        childLogger = logger.getChildByName(childName);
+        if (childLogger == null) {
+          childLogger = logger.createChildByName(childName);
+          loggerCache.put(childName, childLogger);
+          incSize();
+        }
+      }
+      logger = childLogger;
+      if (h == -1) {
+        return childLogger;
+      }
+    }
+  }
+```
