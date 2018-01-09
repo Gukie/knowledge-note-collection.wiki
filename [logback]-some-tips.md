@@ -96,7 +96,7 @@ public final Logger getLogger(final String name) {
 
 之后再解析的时候，如果想看到解析的日志，可以在配置文件中配置 debug="true" ，这样会将 status data(解析文件的信息)打印到 控制台上
 ```
-<configuration ***debug="true"***> 
+<configuration **debug="true"**> 
 
   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender"> 
     <!-- encoders are  by default assigned the type
