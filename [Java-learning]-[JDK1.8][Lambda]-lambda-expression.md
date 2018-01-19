@@ -4,7 +4,31 @@
 
 ## 1. Lambda 表达式
 
-Lambda表达式，可以用来替换一个隐式的接口实现，前提是：该接口只有一个方法
+Lambda表达式，可以用来替换一个隐式的接口实现，前提是：该接口只有一个抽象方法. (之所以这么说，是因为java8开始，接口也可以实现方法了)
+
+比如 Java8中，经常会用到的 Function 接口，它就只有好几个已经实现了的方法，但只又一个抽象方法，所以可以用 lambda表达式来替代它的实现.
+```
+@FunctionalInterface
+public interface Function<T, R> {
+   
+    R apply(T t);
+   
+    default <V> Function<V, R> compose(Function<? super V, ? extends T> before) {
+        Objects.requireNonNull(before);
+        return (V v) -> apply(before.apply(v));
+    }
+    
+    default <V> Function<T, V> andThen(Function<? super R, ? extends V> after) {
+        Objects.requireNonNull(after);
+        return (T t) -> after.apply(apply(t));
+    }
+    
+    static <T> Function<T, T> identity() {
+        return t -> t;
+    }
+}
+
+```
 
 ### Lambda表达式，code example
 ```
