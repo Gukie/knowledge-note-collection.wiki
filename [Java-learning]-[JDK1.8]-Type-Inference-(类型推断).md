@@ -11,7 +11,7 @@ void processStringList(List<String> stringList) {
     // process stringList
 }
 ```
-before Java8 
+### before Java8 
 ```
 List<String> stringList = new ArrayList<>();
 stringList.add("A");
@@ -28,7 +28,7 @@ processStringList(Collections.<String>emptyList())
 The method addAll(Collection<? extends String>) in the type List<String> is not applicable for the arguments (List<Object>)
 ```
 
-Since Java8 
+### Since Java8 
 ```
 List<String> stringList = new ArrayList<>();
 stringList.add("A");
