@@ -19,6 +19,15 @@ stringList.addAll(Arrays.<String>asList());
 
 processStringList(Collections.<String>emptyList());
 ```
+如果以下code 不加 <String>，
+Arrays.<String>asList()
+processStringList(Collections.<String>emptyList())
+
+编译通不过，会报类似下面的错误：
+```
+The method addAll(Collection<? extends String>) in the type List<String> is not applicable for the arguments (List<Object>)
+```
+
 Since Java8 
 ```
 List<String> stringList = new ArrayList<>();
