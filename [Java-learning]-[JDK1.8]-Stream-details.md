@@ -1,6 +1,7 @@
 ## refer
 - https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html
 - http://www.logicbig.com/tutorials/core-java-tutorial/java-util-stream/lazy-evaluation/ (stream lazy analysis)
+- https://www.ibm.com/developerworks/cn/java/j-lo-java8streamapi/ (stream lazy analysis - Chinese version)
 
 ## Stream跟Collection的区别
 
@@ -26,3 +27,4 @@
 - intermediate Stream operation，是以lazy模式工作的，它只有在 terminal Stream operation被调用的时候才会开始工作. 
 > - 这样可以先定义一个stream，等数据准备好了之后，再调用stream的terminal operation，进行执行
 > - 原文： Processing streams lazily allows for significant efficiencies; in a pipeline such as the filter-map-sum example above, filtering, mapping, and summing can be fused into a single pass on the data, with minimal intermediate state. Laziness also allows avoiding examining all the data when it is not necessary; for operations such as "find the first string longer than 1000 characters", it is only necessary to examine just enough strings to find one that has the desired characteristics without examining all of the strings available from the source. (This behavior becomes even more important when the input stream is infinite and not merely large.)
+> - 在对于一个 Stream 进行多次转换操作 (Intermediate 操作)，每次都对 Stream 的每个元素进行转换，而且是执行多次，这样时间复杂度就是 N（转换次数）个 for 循环里把所有操作都做掉的总和吗？其实不是这样的，转换操作都是 lazy 的，多个转换操作只会在 Terminal 操作的时候融合起来，一次循环完成。我们可以这样简单的理解，Stream 里有个操作函数的集合，每次转换操作就是把转换函数放入这个集合中，在 Terminal 操作的时候循环 Stream 对应的集合，然后对每个元素执行所有的函数。
