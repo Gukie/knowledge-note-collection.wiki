@@ -1,5 +1,6 @@
 ## refer
 - https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html
+- http://www.logicbig.com/tutorials/core-java-tutorial/java-util-stream/lazy-evaluation/ (stream lazy analysis)
 
 ## Stream跟Collection的区别
 
@@ -17,3 +18,10 @@
 
 - Consumable. The elements of a stream are only visited once during the life of a stream. Like an Iterator, a new stream must be generated to revisit the same elements of the source.
 > - MyNote: Stream中的元素，只能访问一次，而不能重复访问. 而Collection中的元素可以
+
+
+## Stream operations and pipelines
+- Stream Operation 分两种，intermediate 和 terminal operation. 他们组成一个 stream pipeline
+- intermediate Stream operation，又非 stateful跟stateless两种. 有状态的(stateful)，在遍历的时候，需要知道在Stream中的上一个看到的元素的状态； 无状态的(stateless)则不需要
+- intermediate Stream operation，是以lazy模式工作的，它只有在 terminal Stream operation被调用的时候才会开始工作. 
+> - 这样可以定一个stream，等数据准备好了之后，再调用stream的terminal operation，进行执行
