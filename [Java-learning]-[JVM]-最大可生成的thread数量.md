@@ -1,5 +1,6 @@
 ## refer
 - http://jzhihui.iteye.com/blog/1271122
+- https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html#Thread-java.lang.ThreadGroup-java.lang.Runnable-java.lang.String-long-
 
 
 
