@@ -9,6 +9,8 @@
 在Thread的构造函数中，对于 thread stack size，有详细的介绍
 - 当 stack size变大的时候，当前线程就可以 容纳下 depth 更大的递归链
 - 当 stack size变小的时候，JVM就可以创建更多的线程出来，以处理task
+- 当 stack size被设置的过大的时候，JVM会将stack size设置成一个 根据平台自身条件计算出来的最合适的最大值
+- 当 stack size被设置的过小的时候，JVM会将stack size设置成一个 根据平台自身条件计算出来的最合适的最小值
 
 原文:
 >
