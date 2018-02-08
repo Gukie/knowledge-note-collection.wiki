@@ -2,6 +2,7 @@
 - https://yeasy.gitbooks.io/blockchain_guide/content/born/bitcoin.html
 - https://bitcoin.org/bitcoin.pdf
 - https://bixin.com/news/biaozhunsuanli/detail/
+- https://www.zhihu.com/question/20941124
 
 
 ## 算力
