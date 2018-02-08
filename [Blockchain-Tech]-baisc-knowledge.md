@@ -17,3 +17,24 @@
 链接：https://www.zhihu.com/question/20941124/answer/20411491
 来源：知乎
 著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
+
+## 比特币是怎么生成的
+
+
+- block的版本 version
+- 上一个block的hash值: prev_hash
+- 需要写入的交易记录的hash树的值: merkle_root
+- 更新时间: ntime
+- 当前难度: nbits
+
+挖矿的过程就是找到x使得
+```
+SHA256(SHA256(version + prev_hash + merkle_root + ntime + nbits + x )) < TARGET
+```
+上式的x的范围是0~2^32, TARGET可以根据当前难度求出的。除了x之外，你还可以尝试改动merkle_root和ntime。
+由于hash的特性，找这样一个x只能暴力搜索
+
+作者：拿铁大
+链接：https://www.zhihu.com/question/20586821/answer/16678130
+来源：知乎
+著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
