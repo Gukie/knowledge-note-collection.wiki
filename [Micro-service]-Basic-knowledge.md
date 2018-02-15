@@ -1,3 +1,11 @@
+## refer
+- refer: http://mp.weixin.qq.com/s/sCR-0VL-dtiBZcRsycVj4A
+
+
 ## Basic knowledge digest
 - 把本来运行在单体架构中的服务拆分成相互独立的服务，并运行在各自的进程中。在我看来，不仅如此。最关键的地方在于，不同的服务能依据不同的业务需求，构建的不同的技术架构之上，并且聚焦在有限的业务功能之上
-> refer: http://mp.weixin.qq.com/s/sCR-0VL-dtiBZcRsycVj4A
+
+- 各个服务之间，一般采用HTTP, JSON 的方式进行通信
+- 服务之间的通信，有多种方式，比如消息通知的模式，点对点模式，API Gateway.
+> 一般采用 API Gateway的方式进行通信. 好处是： 有一个统一的地方管理服务的调用，其实API Gateway也是一个微服务，只不过它的职能是管理各个服务之间的调用
+- 各个微服务之间，一般是会数据独立，所以数据库也会独立. 
