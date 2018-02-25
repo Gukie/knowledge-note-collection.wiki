@@ -1,7 +1,7 @@
 ## refer
 - http://cloud.spring.io/spring-cloud-static/Finchley.M6/multi/multi__spring_cloud_context_application_context_services.html#_the_bootstrap_application_context
 
-## bootstrap application context VS main(local) application context
+## 1. bootstrap application context VS main(local) application context
 
 
 Spring cloud默认会有两个 application context
@@ -14,7 +14,7 @@ Spring cloud默认会有两个 application context
  > - 配置文件为： application.yml/application.properties
 
 ---
-### Note:
+### 2. Note
 
 - 开发人员可以创建任意多的ApplicationContext, 它们都会继承自己的bootstrap application context. 相互之间不回有干扰
 - 开发人员还可以通过 继承接口的形式或者通过SpringApplicationBuilder的一些方法(parent(), child() and sibling(), 建立一个继承树
@@ -34,7 +34,7 @@ Spring cloud默认会有两个 application context
 
 
 ---
-## Environment change
+## 3. Environment change
 Spring cloud支持配置在Runtime变更. 如果某个配置变更之后，希望生效，可以在用到该配置的bean上加上 @RefreshScope 注释
 注意：
 - 1. 如果 bean-A用到了bean-B， bean-B中加了@RefreshScope，而bean-A中没有加. 那么bean-B中的配置的变更，不会被bean-A中看到; 如果bean-A想要看到，则必须加上 @RefreshScope
