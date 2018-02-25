@@ -6,7 +6,7 @@
 Spring cloud会有两个 application context
 - bootstrap application context
  > - 是main application context的 parent
- > - bootstrap application context的配置项不会被local(main)的配置项 override
+ > - bootstrap application context的配置项, 默认是不能被local(main)的配置项 override
  > - bootstrap application context的配置文件名为: boostrap.yml/boostrap.properties
 
 - main application context
