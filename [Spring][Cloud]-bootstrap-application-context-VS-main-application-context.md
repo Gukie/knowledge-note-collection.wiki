@@ -10,7 +10,7 @@ Spring cloud会有两个 application context
  > - bootstrap application context的配置文件名为: boostrap.yml/boostrap.properties
 
 - main application context
- >配置文件为： application.yml/application.properties
+ > - 配置文件为： application.yml/application.properties
 
 ---
 ### Note:
