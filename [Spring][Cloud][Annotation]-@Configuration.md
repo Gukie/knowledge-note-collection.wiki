@@ -2,6 +2,7 @@
 ## @Configuration的作用
 被 @Configuration 声明的class中，可以通过 @bean 声明定义多个Bean
 
+
 ## @Configuration的class的引入
 引入方式，通常有两种：
 1. xml的方式
@@ -64,5 +65,35 @@
  }
 ```
 
+## Test
+在测试的时候，可以通过以下方式，将 被声明在@Configuration的bean中的Bean加载进来
+```
+@ContextConfiguration(classes={AppConfig.class, DatabaseConfig.class})
+```
+## NOTE
+被 @Configuration 注释的 类必须满足：
+- @Configuration classes must be non-final 
+- @Configuration classes must be non-local (may not be declared within a method) 
+- Any nested configuration classes must be static. 
+```
+ @Configuration
+ public class AppConfig {
 
+     @Inject DataSource dataSource;
+
+     @Bean
+     public MyBean myBean() {
+         return new MyBean(dataSource);
+     }
+
+     @Configuration
+     static class DatabaseConfig {
+         @Bean
+         DataSource dataSource() {
+             return new EmbeddedDatabaseBuilder().build();
+         }
+     }
+ }
+
+```
 
