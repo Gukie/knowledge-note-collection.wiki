@@ -28,6 +28,8 @@ thread:
 ## 配置项的加载顺序
 
 配置项的加载顺序是按照以下顺序. 排在前面的，优先.（只要在前面的配置中找到了，后面的配置就会忽略）
+原文如下：
+>
 Spring Boot uses a very particular PropertySource order that is designed to allow sensible overriding of values. Properties are considered in the following order:
 
 Devtools global settings properties on your home directory (~/.spring-boot-devtools.properties when devtools is active).
