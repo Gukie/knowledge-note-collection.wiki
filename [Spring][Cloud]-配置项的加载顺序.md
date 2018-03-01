@@ -1,5 +1,16 @@
 ## refer
 - https://docs.spring.io/spring-boot/docs/2.0.0.RC2/reference/htmlsingle/#boot-features-external-config-yaml
+- https://docs.spring.io/spring-boot/docs/2.0.0.RC2/reference/htmlsingle/#boot-features-external-config-profile-specific-properties
+
+## About profile
+- Spring boot load the application.properties/yml file first
+- 如果找到了 profile的配置, 就会： 
+>application-{profile}.properties/yml 中的配置会覆盖 application.properties/yml 中的配置.
+
+所以，一般的做法是这样的：
+- application.properties/yml 中配置基本的配置，相当于父类
+- application-{profile}.properties/yml 配置特定profile的配置，相当于子类
+
 
 ## example
 比如项目中有两个配置文件，对应两个profile.
