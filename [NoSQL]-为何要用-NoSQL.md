@@ -1,6 +1,8 @@
 ## refer
 - http://www.infoq.com/cn/news/2011/01/nosql-why
 
+一般NoSQL都是一种 key-value 键值对的方式进行存储
+
 ## 为何要使用NoSQL
 
 MySQL等传统数据库的一些缺陷
