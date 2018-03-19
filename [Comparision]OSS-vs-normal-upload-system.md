@@ -1,6 +1,8 @@
 ## refer
-- https://help.aliyun.com/document_detail/31818.html?spm=a2c4g.11186623.6.540.fpPqjH
-- https://help.aliyun.com/document_detail/52830.html?spm=5176.8465980.home.d2.470c1450w5sMWS
+- https://help.aliyun.com/document_detail/31818.html?spm=a2c4g.11186623.6.540.fpPqjH (OSS 产品优势)
+- https://help.aliyun.com/document_detail/52830.html?spm=5176.8465980.home.d2.470c1450w5sMWS (OSS功能概览)
+- https://help.aliyun.com/document_detail/27135.html (URL鉴权)
+- https://help.aliyun.com/document_detail/31869.html?spm=a2c4g.11186623.2.10.UUPzgM (防盗链)
 
 ## OSS 相比 自己开发的 文件系统
 - OSS 采用扁平化的方式进行文件的存储，不会有目录
