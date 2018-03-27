@@ -9,4 +9,4 @@
 
 ## 基本架构
 
-![](https://www.processon.com/view/link/5ab9baa4e4b018c271ca7e72)
+![](http://on-img.com/chart_image/5ab9baa4e4b0d165d5b9dc0f.png)
