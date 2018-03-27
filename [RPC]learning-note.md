@@ -6,3 +6,7 @@
 - 大流量的场景应对
 >- 可以让RPC的client端自行进行负载均衡，而不是借助其他 负载均衡设备进行，从而达到高效的负载均衡
 >- 
+
+## 基本架构
+
+![](https://www.processon.com/view/link/5ab9baa4e4b018c271ca7e72)
