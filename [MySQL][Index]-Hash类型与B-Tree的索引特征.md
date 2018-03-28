@@ -1,5 +1,6 @@
 ## refer
 - https://dev.mysql.com/doc/refman/5.5/en/index-btree-hash.html#hash-index-characteristics
+- https://segmentfault.com/a/1190000006063289
 
 ## 遵循的原则
 - 建立索引的列的值，要尽量小. 这样会使索引文件更小,同时内存中也可以装载更多的索引键
@@ -38,6 +39,14 @@ Addtion:
 >- 建立存储过程，在对url进行create/update操作的时候，对url_crc进行update
 
 - 需要对某一列进行快速匹配的场景
+
+## 以下场景需要进行优化
+explain SQL，得到一个执行计划，如果extra有以下的出现，就需要做一些优化了
+
+- Using filesort: 看到这个的时候,查询就需要优化了。MYSQL需要进行额外的步骤来发现如何对返回的行排序。它根据连接类型以及存储排序键值和匹配条件的全部行的行指针来排序全部行
+- Using temporary 看到这个的时候,查询需要优化了。这里,MYSQL需要创建一个临时表来存储结果,这通常发生在对不同的列集进行ORDER BY上,而不是GROUP BY上
+>type的类型
+type: 显示连接使用了何种类型。从最好到最差的连接类型为system > const > eq_ref > ref > fulltext > ref_or_null > index_merge > unique_subquery > index_subquery > range > index > ALL,const代表一次就命中,ALL代表扫描了全表才确定结果。一般来说,得保证查询至少达到range级别,最好能达到ref。
 
 
 
