@@ -29,6 +29,7 @@ Addtion:
 >- 需要对 url进行比较，一般url都是类似:'https://github.com/Gukie/knowledge-note-collection/wiki'
 >- 对url的查询，或者建立索引，都是比较耗费资源的. 可以建立一个新的列: url_crc, 计算的方式可以采用 url_crc= CRC(url)
 >- 对 url_crc 建立索引，然后算法选择： hash
+>- 建立存储过程，在对url进行create/update操作的时候，对url_crc进行update
 
 - 需要对某一列进行快速匹配的场景
 
