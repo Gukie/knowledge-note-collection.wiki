@@ -90,3 +90,30 @@ on
 - SQL中使用了 OR 关键字
 - SQL中的like不是后缀，即不是 'xxx%' 而是 '%xxx'
 - SQL中的索引列的类型是字符串，而跟它比较的是一个数字
+
+比如有一个table表，建立了一个索引: avg_price_index
+```
+explain
+select * from building where location='122' OR (avg_price between 1 and 90000 )limit 10;
+```
+| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
+| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| 1 | SIMPLE | building | (NULL) | ALL | avg_price_index | (NULL) | (NULL) | (NULL) | 1785 | 20.00 | Using where | 
+
+
+```
+explain
+select * from building where 1=0 OR (avg_price between 1 and 90000 )limit 10;
+```
+| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
+| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| 1 | SIMPLE | building | (NULL) | range | avg_price_index | avg_price_index | 6 | (NULL) | 580 | 100.00 | Using index condition | 
+
+```
+explain
+select * from building where (avg_price between 1 and 90000 )limit 10;
+```
+| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
+| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| 1 | SIMPLE | building | (NULL) | range | avg_price_index | avg_price_index | 6 | (NULL) | 580 | 100.00 | Using index condition | 
+
