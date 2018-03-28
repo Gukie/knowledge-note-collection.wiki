@@ -1,6 +1,11 @@
 ## refer
 - https://dev.mysql.com/doc/refman/5.5/en/index-btree-hash.html#hash-index-characteristics
 
+## B-Tree特征
+- 用的最多
+- 数据存储是有序的，适合范围查找
+- 对ORDER BY/ Group BY 比较实用
+
 ## hash 特征
 使用Hash算法的索引，就会使用 Hash的一个特性，查找非常快. 可以作为 key-value 的应用场景
 
@@ -26,4 +31,6 @@ Addtion:
 >- 对 url_crc 建立索引，然后算法选择： hash
 
 - 需要对某一列进行快速匹配的场景
+
+
 
