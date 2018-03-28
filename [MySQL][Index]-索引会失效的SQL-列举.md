@@ -195,7 +195,8 @@ select * from building where plate='122' AND (avg_price between 1 and 90000 )lim
 }
 ```
 
-
+#### 组合索引是里面的组合列的一个证据
+SQL如下
 ```
 -- 会使用到 composit_plate_avg_price_index, ref 有两个 const
 explain
@@ -209,18 +210,21 @@ select * from building where plate='122'  limit 10;
 explain
 select * from building where avg_price =3000 limit 10;
 ```
-未知表
+
+执行计划依次如下：
+NO.1
 ---
 | id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
 | -: | - | - | - | - | - | - | - | - | -: | -: | - | 
 | 1 | SIMPLE | building | (NULL) | ref | composit_plate_avg_price_index | composit_plate_avg_price_index | 105 | const,const | 1 | 100.00 | (NULL) | 
-未知表
+
+NO.2
 ---
 | id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
 | -: | - | - | - | - | - | - | - | - | -: | -: | - | 
 | 1 | SIMPLE | building | (NULL) | ref | composit_plate_avg_price_index | composit_plate_avg_price_index | 99 | const | 1 | 100.00 | (NULL) | 
 
-未知表
+No.3
 ---
 | id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
 | -: | - | - | - | - | - | - | - | - | -: | -: | - | 
