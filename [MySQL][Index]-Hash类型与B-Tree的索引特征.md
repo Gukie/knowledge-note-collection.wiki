@@ -85,35 +85,4 @@ on
 >- 如果 a,b,c在id上都有索引，那么查询次数： 100+1+1+1. 除第一张表示全表索引(必须的,要以此关联其他表，所以第一个项为100),其余的为range(索引区间获得)
 >- 所以，尽量少使用join，比较危险，效率还慢. 如果非要使用join，尽量使用 left join 进行以少连多. 因为使用join 的话,第一张表是必须的全扫描的,以少关联多就可以减少这个扫描次数
 
-## 哪些情况下的SQL会不使用索引
-- SQL中包含 数学计算/函数运算
-- SQL中使用了 OR 关键字
-- SQL中的like不是后缀，即不是 'xxx%' 而是 '%xxx'
-- SQL中的索引列的类型是字符串，而跟它比较的是一个数字
-
-比如有一个table表，建立了一个索引: avg_price_index
-```
-explain
-select * from building where location='122' OR (avg_price between 1 and 90000 )limit 10;
-```
-| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
-| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
-| 1 | SIMPLE | building | (NULL) | ALL | avg_price_index | (NULL) | (NULL) | (NULL) | 1785 | 20.00 | Using where | 
-
-
-```
-explain
-select * from building where 1=0 OR (avg_price between 1 and 90000 )limit 10;
-```
-| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
-| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
-| 1 | SIMPLE | building | (NULL) | range | avg_price_index | avg_price_index | 6 | (NULL) | 580 | 100.00 | Using index condition | 
-
-```
-explain
-select * from building where (avg_price between 1 and 90000 )limit 10;
-```
-| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
-| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
-| 1 | SIMPLE | building | (NULL) | range | avg_price_index | avg_price_index | 6 | (NULL) | 580 | 100.00 | Using index condition | 
 
