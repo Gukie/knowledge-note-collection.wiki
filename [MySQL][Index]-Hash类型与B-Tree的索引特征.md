@@ -1,6 +1,9 @@
 ## refer
 - https://dev.mysql.com/doc/refman/5.5/en/index-btree-hash.html#hash-index-characteristics
 
+## 遵循的原则
+建立索引的列的值，要尽量小. 这样会使索引文件更小,同时内存中也可以装载更多的索引键
+
 ## B-Tree特征
 - 用的最多
 - 数据存储是有序的，适合范围查找
