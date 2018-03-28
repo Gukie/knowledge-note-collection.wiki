@@ -46,7 +46,27 @@ explain SQL，得到一个执行计划，如果extra有以下的出现，就需�
 - Using filesort: 看到这个的时候,查询就需要优化了。MYSQL需要进行额外的步骤来发现如何对返回的行排序。它根据连接类型以及存储排序键值和匹配条件的全部行的行指针来排序全部行
 - Using temporary 看到这个的时候,查询需要优化了。这里,MYSQL需要创建一个临时表来存储结果,这通常发生在对不同的列集进行ORDER BY上,而不是GROUP BY上
 >type的类型
-type: 显示连接使用了何种类型。从最好到最差的连接类型为system > const > eq_ref > ref > fulltext > ref_or_null > index_merge > unique_subquery > index_subquery > range > index > ALL,const代表一次就命中,ALL代表扫描了全表才确定结果。一般来说,得保证查询至少达到range级别,最好能达到ref。
+>- type: 显示连接使用了何种类型。从最好到最差的连接类型为system > const > eq_ref > ref > fulltext > ref_or_null > index_merge > unique_subquery > index_subquery > range > index > ALL,const代表一次就命中,ALL代表扫描了全表才确定结果。一般来说,得保证查询至少达到range级别,最好能达到ref。
 
+## 组合索引 vs (多个)单索引
+假设table中有三个列： A, B, C
+查询语句：
+```
+where A='a' and B='b' and C='c'
+```
 
+- 单列索引
+只对A建立索引, 这样查询的时候，会使用到A的索引.步骤如下：
+>- 使用A的索引，将 值为'a'的数据捞出来. 放到一个中间集存放起来
+>- 从中间集中，排除 B值不为'b', C值不为'c'的数据. 
+>- 返回数据
+
+- 多列索引
+对A,B,C都建立索引. MySQL在使用的时候，只会使用它认为最有效率的索引，然后忽略其他两个索引. 
+所以这就相当于一个单索引，但在维护的时候，花费的时间与资源，比单索引更多.
+
+- 组合索引
+
+对<A,B,C>建立组合索引.
+组合索引，会一次命中，因为查询的过程，就是一个索引命中的过程. 比单索引，多索引都快
 
