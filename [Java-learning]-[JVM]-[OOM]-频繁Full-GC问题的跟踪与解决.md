@@ -1,5 +1,7 @@
 ## refer
 - http://www.importnew.com/23761.html (JVM命令调优)
+- https://zhuanlan.zhihu.com/p/23299032 (Mybatis的问题寻找)
+- https://github.com/mybatis/mybatis-3/issues/743 (Mybatis的问题寻找)
 
 ## 问题描述
 系统内存占用率很高，频繁进行了Full GC. 致使发送了很多的报警
