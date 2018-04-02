@@ -1,0 +1,1 @@
+## Replication SYNC strategy: disk or socket
