@@ -7,6 +7,7 @@
 
 ## issue
 - response的filter如何配置，是直接在 doFilter的 chain.doFilter(request, response) 之后执行的？
+- 拦截器的生命周期，是否是在请求结束后，就结束了，还是一直都会存在？
 
 ## TODO
 构建一个 小项目，进行测试.
