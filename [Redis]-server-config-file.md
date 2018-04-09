@@ -90,7 +90,7 @@ Redis的主从的工作方式是：
 >>- 异步的. 从Master将数据同步到Slave中，是异步进行的
 >>- 
 
--4.1. 将一个Redis声明为另一个Redis的从
+-4.1. 将一个Redis声明为另一个Redis的Slave
 ```
 slaveof <masterip> <masterport>
 ```
@@ -108,7 +108,17 @@ slave-serve-stale-data yes
 slave-read-only yes
 ```
 
-- Replication SYNC strategy: disk or socket
+-4.4. Slave如何从Master同步数据
+当一个新的Slave或者由于某些原因丢失了一端时间的Slave重新连接上来，需要进行 **全量同步**. 其他的可以进行**增量同步**
+
+同步的过程，是将RDB file从Master传输到Slave. 传输的方式有两种:
+>>- Diskless (该方式目前还在试验中)
+>>> 该方式是直接将RDB file数据写到slave socket，不经过磁盘. 
+>>> 采用这种方式，Slave的数据会比较的新，但需要的带宽资源比较多. 在磁盘资源紧张，带宽资源宽裕的情况下，该方式相比另一种方式来说，works better.
+>>- Disk-backed
+>>> 该方式会将 RDB file写入到磁盘中，然后从Master同步数据到Slave的时候，会从磁盘中读取. 
+>>> 这样一来，Master可以一次性服务多个Slave. 因为在将RDB file写入到磁盘的工作没哟结束的时候， Slave会进入一个队列进行等待.
+>>> 所以这种方式，Slave的数据会比较的就
 
 ## Limit
 
