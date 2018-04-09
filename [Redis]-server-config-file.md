@@ -108,18 +108,42 @@ slave-serve-stale-data yes
 slave-read-only yes
 ```
 
--4.4. Slave如何从Master同步数据
+- 4.4. Slave如何从Master同步数据
 当一个新的Slave或者由于某些原因丢失了一端时间的Slave重新连接上来，需要进行 **全量同步**. 其他的可以进行**增量同步**
 
 同步的过程，是将RDB file从Master传输到Slave. 传输的方式有两种:
 >>- Diskless (该方式目前还在试验中)
->>> 该方式是直接将RDB file数据写到slave socket，不经过磁盘. 
->>> 采用这种方式，Slave的数据会比较的新，但需要的带宽资源比较多. 在磁盘资源紧张，带宽资源宽裕的情况下，该方式相比另一种方式来说，works better.
->>- Disk-backed
->>> 该方式会将 RDB file写入到磁盘中，然后从Master同步数据到Slave的时候，会从磁盘中读取. 
->>> 这样一来，Master可以一次性服务多个Slave. 因为在将RDB file写入到磁盘的工作没哟结束的时候， Slave会进入一个队列进行等待.
->>> 所以这种方式，Slave的数据会比较的就
+>>>- 该方式是直接将RDB file数据写到slave socket，不经过磁盘. 
+>>>- 采用这种方式，Slave的数据会比较的新，但需要的带宽资源比较多. 在磁盘资源紧张，带宽资源宽裕的情况下，该方式相比另一种方式来说，works better.
+>>>- 可以通过设置以下方式进行，让Master在同步RDB file之前，等待一段时间
+```
+repl-diskless-sync-delay 5
+```
+>>- Disk-backed (默认为该方式)
+>>> - 该方式会将 RDB file写入到磁盘中，然后从Master同步数据到Slave的时候，会从磁盘中读取. 
+>>> - 这样一来，Master可以一次性服务多个Slave. 因为在将RDB file写入到磁盘的工作没哟结束的时候， Slave会进入一个队列进行等待.
+>>> - 所以这种方式，Slave的数据会比较的就
 
+- 4.5. RDB file的一些设置
+>> - RDB file的大小设置
+backlog-size设置的越大，slave跟Master失去联系的时间可以越长.等slave复活过来的时候，可以不执行一次**全量同步**，而是可以从 backlog中进行一次**增量同步**
+```
+repl-backlog-size 1mb
+```
+>> - RDB file在Master中存活的时间
+当没有Slave跟Master相连接的时候， backlog在Master中存活的时间
+```
+repl-backlog-ttl <time-to-live>
+```
+如果 <time-to-live>被设置为0，认为是不会删除backlog文件
+
+- 4.6. Slave可参与Master的竞选
+当Master挂了的时候，Redis会选举一个Slave出来当Master. 选举的时候，**slave-priority**越小的Slave，被选为Master的概率越大. 默认所有的Slave被选为Master的权重都是一样的，即100. 
+
+```
+slave-priority 100
+```
+- 
 ## Limit
 
 ## AOP and RDB
