@@ -56,7 +56,7 @@ databaseNum 默认是 0.
 
 ***
 ## 3. SNAPSHOTTING
-- 保存数据库到磁盘的频率设置
+-3.1. 保存数据库到磁盘的频率设置
 ```
 save <seconds> <changes>
 ```
@@ -68,25 +68,46 @@ save 300 10
 ```
 save ""
 ```
-- 写入snapshot失败, 会阻止redis的写
+-3.2. 写入snapshot失败, 会阻止redis的写
 当将 RDB的snapshot写入磁盘失败发生时，redis默认会不接收写入的操作，这个问题对用户来说，很难发现. 
 可以通过以下配置来让redis继续工作，不受snapshot writing fail的影响.
 ```
 stop-writes-on-bgsave-error no
 ```
-- 写文件时，文件目录跟文件名
+-3.3. 写文件时，文件目录跟文件名
 >> - 文件的目录(AOF的文件也会写在该目录下面), 以下为默认配置
 ```
 dir ./
 ```
->>- 镜像文件的文件名，以下为默认配置
+>>-3.4. 镜像文件的文件名，以下为默认配置
 ```
 dbfilename dump.rdb
 ```
+***
 
+## 4.REPLICATION
+Redis的主从的工作方式是：
+>>- 异步的. 从Master将数据同步到Slave中，是异步进行的
+>>- 
 
+-4.1. 将一个Redis声明为另一个Redis的从
+```
+slaveof <masterip> <masterport>
+```
+- 4.2. 当 Salve跟Master失去联系时, Slave会如何工作
+>>- 当 slave-serve-stale-data被设置为yes时，slave会继续为client提供数据，可能提供的数据是过时的，或者是空的(第一次同步的时候)
+>>- 当 slave-serve-stale-data被设置为no时，除了**INFO**和**SLAVEOF**两个命令外，其他命令都会收到错误信息:"SYNC with master in progress"
 
-## REPLICATION
+以下配置项，为默认配置
+```
+slave-serve-stale-data yes
+```
+- 4.3. 默认的，Slave是只读的
+从 Redis 2.6之后，Slave默认是只读，不能写. 因为当Slave从Master同步数据后，写入Slave中的数据将会被覆盖，没必要配置成可写的，反而会造成一些数据混乱.
+```
+slave-read-only yes
+```
+
 - Replication SYNC strategy: disk or socket
 
 ## Limit
