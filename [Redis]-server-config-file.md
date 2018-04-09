@@ -143,9 +143,47 @@ repl-backlog-ttl <time-to-live>
 ```
 slave-priority 100
 ```
-- 
-## Limit
 
-## AOP and RDB
+
+## Security
+Redis Server可以做一些安全设置，以保护自己的数据.
+
+- 鉴权
+如果要求client端需要密码才能进行一些操作，可以配置如下
+```
+requirepass foobared
+```
+
+- 重命名 command的名字
+Redis还可以对Command进行重命名，这样没有授权的client，就不能正确使用command的. 这个需要慎重，因为AOF之后，Master跟Slave同步可能会出现问题
+```
+rename-command <command-name> <command-new-name>
+```
+如果配置成以下方式, 对应的<command-name>将会被不可用
+```
+rename-command <command-name> ""
+```
+
+
+## Limit
+- 最大client连接数
+超过最大client连接数时，Redis Server会拒绝连接，并跑出异常"max number of clients reached"
+```
+maxclients <user-defined-max-clients>
+```
+
+- 内存回收策略
+设置最大内存
+```
+maxmemory <bytes>
+```
+当达到最大内存时，会采用一定的策略进行内存回收. 
+回收的时候，会一次性去特定数量的keys，然后进行比较，然后回收
+
+```
+maxmemory-samples 5
+```
+假如回收的策略是： LRU，那么当达到内存上限时，会取5个keys，然后对这个5个keys进行比较，回收那个最少使用的key
+## AOF and RDB
 
 ## Cluster 
