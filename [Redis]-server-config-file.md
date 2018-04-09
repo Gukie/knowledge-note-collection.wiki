@@ -184,6 +184,42 @@ maxmemory <bytes>
 maxmemory-samples 5
 ```
 假如回收的策略是： LRU，那么当达到内存上限时，会取5个keys，然后对这个5个keys进行比较，回收那个最少使用的key
-## AOF and RDB
+***
+## AOF(Append Only File) and RDB
+
+snapshot会将数据定时的写入到磁盘中.
+但是在这个interval中，可能会发生各种难预料的问题，导致Redis挂掉或者数据丢失. AOF就是为了弥补Snapshot的这个缺陷而设计的.
+
+```
+// 是否打开AOF，默认是关闭的
+appendonly no
+
+// AOF的文件名
+appendfilename "appendonly.aof"
+```
+
+- 将数据写到磁盘的几种模式
+将data从OS的缓存中写入到磁盘中，会调用 fsync(). 该方法会告诉操作系统将缓存中的数据flush到磁盘中，不要在等待更多的数据了. Redis支持三种写的模式：
+>>- 1. no: 不要调用fsync()，让OS自己在合适的时间点将数据写入到磁盘中. 这种方式会更快
+>>- 2. always: 每一次的write都调用fsync，将数据写入到磁盘中. 这种方式比较慢，但是更安全
+>>- 3. everysec: 一秒钟调用一次. 这是前面两种方式的折中方案，也是默认的方案
+
+由于一旦调用了fsync()之后，OS就不能再进行其他的write了. 如果fsync的时间过长，将会影响snapshot的正常操作.
+为了解决这个问题，可以做如下配置，让 BGSAVE 或者BGREWRITEAOF的时候，fsync不能被调用
+```
+no-appendfsync-on-rewrite no
+```
+
+- AOF文件损坏
+当服务器突然断掉，AOF在写的过程中，可能是一个不完整的. Redis 有一个配置，用于处理AOF文件出现问题的时候，Redis重启时的表现
+```
+aof-load-truncated yes
+```
+当Redis重启的时候，会尽量多的加载AOF中的内容，然后再crash的地方报告一个log给用户，让用户知道刚才发生了什么. 
+```
+aof-load-truncated no
+```
+当设置为no的时候，Redis会拒绝启动，这时候就需要使用 "redis-check-aof" 对AOF文件进行修复，等修复好之后，再重启Redis
+
 
 ## Cluster 
