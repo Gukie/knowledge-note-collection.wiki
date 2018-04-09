@@ -74,7 +74,15 @@ save ""
 ```
 stop-writes-on-bgsave-error no
 ```
-
+- 写文件时，文件目录跟文件名
+>> - 文件的目录(AOF的文件也会写在该目录下面), 以下为默认配置
+```
+dir ./
+```
+>>- 镜像文件的文件名，以下为默认配置
+```
+dbfilename dump.rdb
+```
 
 
 
