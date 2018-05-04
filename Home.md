@@ -15,4 +15,5 @@ about SpringBoot/SpringCloud, please refer:
 	
 - Spring cloud + AKKA (IBOS code)
 - Go through RocketMQ example 
+- Scrum了解
 - Dubbo 
