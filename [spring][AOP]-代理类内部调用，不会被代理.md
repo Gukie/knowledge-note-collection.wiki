@@ -39,7 +39,7 @@ public class MyBeanPostProcessor implements BeanPostProcessor  {
 }
 ```
 ```
-public class myClass implements CustomInnerMethodInvokeProxyAware{
+public class myClass implements InnerMethodInvokeProxyAware{
      private myClass self;
      void setSelf(Object self){
       this.self = (myClass )self;
