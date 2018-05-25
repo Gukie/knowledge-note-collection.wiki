@@ -14,7 +14,7 @@
 
 ## code impl
 ```
-public interface CustomInnerMethodInvokeProxyAware {
+public interface InnerMethodInvokeProxyAware{
 
 	void setSelf(Object self);
 }
