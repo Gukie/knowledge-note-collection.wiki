@@ -35,3 +35,44 @@
 ```
 ... WHERE c1 ORDER By c2,c4 - 因为：ORDER BY 中使用了c4，c4不在索引的字段里面 
 ```
+
+---
+
+```
+CREATE TABLE `building` (
+	`id` VARCHAR(32) NOT NULL,
+	`name` VARCHAR(128) NULL DEFAULT NULL,
+	`location` VARCHAR(256) NULL DEFAULT NULL,
+	`avg_price_txt` VARCHAR(16) NULL DEFAULT NULL,
+	`avg_price` DECIMAL(10,0) NULL DEFAULT NULL,
+	`plate` VARCHAR(32) NULL DEFAULT NULL,
+	`total_price` VARCHAR(32) NULL DEFAULT NULL,
+	`gmt_created` DATETIME NULL DEFAULT NULL,
+	`gmt_modified` DATETIME NULL DEFAULT NULL,
+	`source` VARCHAR(32) NULL DEFAULT NULL,
+	`test_char` CHAR(10) NULL DEFAULT NULL,
+	PRIMARY KEY (`id`),
+	INDEX `name_index` (`name`),
+	INDEX `test_char_index` (`test_char`),
+	INDEX `composit_plate_avg_price_index` (`plate`, `avg_price`),
+	INDEX `idx_name_price_order_by` (`name`, `avg_price`, `source`)
+)
+```
+explain
+select * from building order by name, avg_price,source;
+```
+使用的是 filesort，原因是索引的列没有全部包含 select中的列，每一次读取索引的数据都需要回表查询一次.
+---
+| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
+| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| 1 | SIMPLE | building | (NULL) | ALL | (NULL) | (NULL) | (NULL) | (NULL) | 1800 | 100.00 | Using filesort | 
+
+
+```
+EXPLAIN SELECT id FROM building ORDER BY name, avg_price,source;
+```
+因为索引的列全部了包含 select中的列，就使用 index进行索引
+---
+| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
+| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| 1 | SIMPLE | building | (NULL) | index | (NULL) | idx_name_price_order_by | 492 | (NULL) | 1800 | 100.00 | Using index | 
