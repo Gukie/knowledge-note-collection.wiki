@@ -18,6 +18,9 @@
 ```
 ... WHERE c1='' ORDER By c2,c3
 ```
+```
+... WHERE c4='' and c1='' ORDER By c2,c3; - 虽然有c4的存在，但<c1,c2,c3> 刚好组成index中的字段
+```
 
 以下不会使用 索引进行排序
 ```
