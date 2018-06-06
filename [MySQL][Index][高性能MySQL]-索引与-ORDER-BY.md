@@ -58,21 +58,22 @@ CREATE TABLE `building` (
 	INDEX `idx_name_price_order_by` (`name`, `avg_price`, `source`)
 )
 ```
+```
 explain
 select * from building order by name, avg_price,source;
 ```
-使用的是 filesort，原因是索引的列没有全部包含 select中的列，每一次读取索引的数据都需要回表查询一次.
----
+>使用的是 filesort，原因是索引的列没有全部包含 select中的列，每一次读取索引的数据都需要回表查询一次.
+
 | id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
-| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| - | - | - | - | - | - | - | - | - | - | - | - | 
 | 1 | SIMPLE | building | (NULL) | ALL | (NULL) | (NULL) | (NULL) | (NULL) | 1800 | 100.00 | Using filesort | 
 
 
 ```
 EXPLAIN SELECT id FROM building ORDER BY name, avg_price,source;
 ```
-因为索引的列全部了包含 select中的列，就使用 index进行索引
----
+>因为索引的列全部了包含 select中的列，就使用 index进行索引
+
 | id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | 
-| -: | - | - | - | - | - | - | - | - | -: | -: | - | 
+| - | - | - | - | - | - | - | - | - | - | - | - | 
 | 1 | SIMPLE | building | (NULL) | index | (NULL) | idx_name_price_order_by | 492 | (NULL) | 1800 | 100.00 | Using index | 
