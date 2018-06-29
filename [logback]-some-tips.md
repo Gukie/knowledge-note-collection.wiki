@@ -131,3 +131,14 @@ configuration，appender，logger，root
 - 该属性默认为true
 - true的会将 log输出到 当前logger以及它的祖先logger中，直到遇到一个additivity为false的logger，或者到root
 - false的话，不会将log输出到它的祖先. 
+
+
+
+|Logger  &nbsp; &nbsp;Name	 &nbsp; &nbsp;|	Attached  &nbsp; &nbsp;Appenders &nbsp; &nbsp;	|Additivity &nbsp; &nbsp; Flag &nbsp; &nbsp;		|Output Targets	 &nbsp; &nbsp;	|	Comment
+| ------------- |:-------------:| -----:|-----:|-----:|
+|root				|A1					|not applicable		|A1						|Since the root logger stands at the top of the logger hierarchy, the additivity flag does not apply to it.
+|x					|A-x1, A-x2			|true				|A1, A-x1, A-x2			|Appenders of "x" and of root.
+|x.y				|none				|true				|A1, A-x1, A-x2			|Appenders of "x" and of root.
+|x.y.z				|A-xyz1				|true				|A1, A-x1, A-x2, A-xyz1	|Appenders of "x.y.z", "x" and of root.
+|security			|A-sec				|false				|A-sec					|No appender accumulation since the additivity flag is set to false. Only appender A-sec will be used.
+|security.access	|none				|true				|A-sec					|Only appenders of "security" because the additivity flag in "security" is set to false.
