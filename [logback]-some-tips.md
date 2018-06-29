@@ -125,3 +125,9 @@ public final Logger getLogger(final String name) {
 configuration，appender，logger，root
 
 ![](https://logback.qos.ch/manual/images/chapters/configuration/basicSyntax.png)
+
+
+## logger中的 additivity 属性
+- 该属性默认为true
+- true的会将 log输出到 当前logger以及它的祖先logger中，直到遇到一个additivity为false的logger，或者到root
+- false的话，不会将log输出到它的祖先. 
