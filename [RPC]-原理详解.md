@@ -22,5 +22,5 @@
 
 
 - 整体流程图如下
-![](https://mmbiz.qpic.cn/mmbiz_png/YUYc62VIvE1SKWStSLRPtegHXzUgh7nxiazQq4HiaIhPtiakFI55tGymeTLz5382aICHDKzNhuLkAjiaC7WK9UnHVA/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1)
+![六横突](https://mmbiz.qpic.cn/mmbiz_png/YUYc62VIvE1SKWStSLRPtegHXzUgh7nxiazQq4HiaIhPtiakFI55tGymeTLz5382aICHDKzNhuLkAjiaC7WK9UnHVA/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1)
 
