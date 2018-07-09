@@ -20,6 +20,12 @@
 >> - server端保留真实的impl
 >> - 收到请求参数之后 反序列化为 request，然后获取对应的参数
 >> - 获取到参数后，从已注册到server端的 服务中，找到正真的impl，然后通过反射调用正真的方法 【keyword: 反射】
+>>>
+>>>```
+>>>method = clazz.getMethod(request.getMethodName(),requestParamTypes);
+>>>method.setAccessible(true);
+>>>result = method.invoke(service, requestParmsValues)
+>>>```
 >> - 将方法的执行结果包装，然后序列化，传输回 client端.
 
 ---
