@@ -36,3 +36,37 @@
 - 服务提供方的I/O线程接收到二进制内容，解码后生成通信请求对象并将其递交给HSF服务端线程，在HSF服务端线程完成反序列化还原成请求对象，然后发起**反射调用**，得到结果，也就是响应对象。响应对象会在HSF服务端线程中完成序列化，并放置到通信响应对象中。HSF服务端线程会将通信响应对象提交给I/O线程，在I/O线程中完成编码，最终发送回服务消费方。
 
 - 服务消费方收到二进制内容，在I/O线程中完成解码，生成响应通信对象，并唤醒客户端线程，客户端线程会根据响应通信对象中的内容完成反序列化，最终拿到响应对象，一次远程调用结束。
+
+---
+### Server端，是如何调用对应的类的方法
+可以通过 URLClassLoader 进行反射调用.
+
+- 接口提供方
+```
+public class HelloServiceImpl implements  HelloService {
+    @Override
+    public String sayHello() {
+        return "hello, from lokia!";
+    }
+}
+```
+
+- 调用方
+```
+ // Getting the jar URL which contains target class
+            URL[] classLoaderUrls = new URL[]{new URL("file:///D://tmp//jar//knoledge-note-collection-1.0-SNAPSHOT.jar")};
+            // Create a new URLClassLoader
+            URLClassLoader urlClassLoader = new URLClassLoader(classLoaderUrls);
+
+            // Load the target class
+            Class<?> beanClass = urlClassLoader.loadClass("com.lokia.rpc.service.HelloServiceImpl");
+
+            // Create a new instance from the loaded class
+            Constructor<?> constructor = beanClass.getConstructor();
+            Object beanObj = constructor.newInstance();
+
+            // Getting a method from the loaded class and invoke it
+            Method method = beanClass.getMethod("sayHello");
+            Object response = method.invoke(beanObj);
+            System.out.println("response:"+response);
+```
