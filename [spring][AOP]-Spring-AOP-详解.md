@@ -2,6 +2,7 @@
 - https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#aop-aspectj-programmatic (官网)-
 - https://www.oschina.net/translate/comparative_analysis_between_spring_aop_and_aspectj (Spring AOP 与 AspectJ的区别)
 - https://blog.csdn.net/dm_vincent/article/details/57526325 (AOP的两种实现-Spring AOP以及AspectJ)
+- https://www.eclipse.org/aspectj/doc/released/devguide/ltw.html (Load-Time Weaving的解释)
 
 ## Basic
 AOP： 希望将 跨对象的点连接起来形成一个面，组成一个模块化，进行统一管理
